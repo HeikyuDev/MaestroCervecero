@@ -565,6 +565,24 @@ class EnvasadoLoteServicioImplTest {
     }
 
     @Test
+    @DisplayName("CP-REL-39: registrarEnvasadoLote persiste cuando la fecha del envasado cae en el mismo minuto del inicio de la etapa de Envasado aunque el inicio tenga segundos (valor límite, permitido)")
+    void registrarEnvasadoLote_debePermitirFechaEnElMismoMinutoDelInicioDeLaEtapa() {
+        // === PREPARACION DE DATOS ===
+        EtapaLoteEntity etapaLote = crearEtapaLoteEntity(1L, crearLoteEntity(EstadoLote.EN_EJECUCION), TipoEtapa.ENVASADO, EstadoEtapaLote.EN_CURSO);
+        etapaLote.setFechaInicio(FECHA_ENVASADO.plusSeconds(45));
+        BarrilEntity barril = crearBarrilEntity(1L, 50.0, 0.0, EstadoOperativoBarril.DISPONIBLE);
+        prepararRegistro(etapaLote, barril);
+        when(envasadoLoteRepository.save(any(EnvasadoLoteEntity.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // === EJECUCION ===
+        EnvasadoLoteResponseDTO resultado = envasadoLoteServicio.registrarEnvasadoLote(1L, registrarFormDTO(1L, 30.0));
+
+        // === ASSERTS ===
+        assertThat(resultado.getFechaEnvasado()).isEqualTo(FECHA_ENVASADO);
+        verify(envasadoLoteRepository).save(any(EnvasadoLoteEntity.class));
+    }
+
+    @Test
     @DisplayName("CP-REL-36: registrarEnvasadoLote lanza ReglaNegocioException en el campo fechaEnvasado y no persiste cuando la fecha es anterior a la última operación registrada del barril")
     void registrarEnvasadoLote_debeRechazarFechaAnteriorALaUltimaOperacionDelBarril() {
         // === PREPARACION DE DATOS ===

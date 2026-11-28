@@ -45,6 +45,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 /**
  * Implementación de {@link IEnvasadoLoteServicio}.
@@ -167,7 +168,9 @@ public class EnvasadoLoteServicioImpl implements IEnvasadoLoteServicio {
         EtapaLoteEntity etapaLote = etapaLoteRepository.findById(idEtapaLote)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No se encontró la etapa de lote con ID: " + idEtapaLote));
         validarEtapaHabilitadaParaEnvasado(etapaLote, lote);
-        if (etapaLote.getFechaInicio() != null && fechaEnvasado.isBefore(etapaLote.getFechaInicio())) {
+        // Se compara al minuto: el formulario envía la fecha sin segundos y el inicio de la etapa los conserva
+        if (etapaLote.getFechaInicio() != null
+                && fechaEnvasado.isBefore(etapaLote.getFechaInicio().truncatedTo(ChronoUnit.MINUTES))) {
             throw new ReglaNegocioException(SUJETO_FECHA_ENVASADO + " no puede ser anterior al inicio de la etapa de Envasado del lote", CAMPO_FECHA_ENVASADO);
         }
 
