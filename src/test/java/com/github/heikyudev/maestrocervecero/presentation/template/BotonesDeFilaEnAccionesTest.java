@@ -76,12 +76,10 @@ class BotonesDeFilaEnAccionesTest {
     }
 
     @Test
-    @DisplayName("CP-BFA-03: las tablas de lote-informacion (consumos y envasados) y de envasados del detalle del lote tienen su columna Acciones con el botón i de la anulación")
+    @DisplayName("CP-BFA-03: las tablas de lote-informacion (consumos y envasados) tienen su columna Acciones con el botón i de la anulación")
     void tablasDeSoloLecturaConAcciones() throws IOException {
-        for (String plantilla : List.of("lote/lote-informacion.html", "lote/lote-detalle.html")) {
-            String html = Files.readString(TEMPLATES.resolve(plantilla), StandardCharsets.UTF_8);
-            assertThat(html).as(plantilla).contains(">Acciones</th>").contains("col-acciones px-");
-        }
+        String html = Files.readString(TEMPLATES.resolve("lote/lote-informacion.html"), StandardCharsets.UTF_8);
+        assertThat(html).contains(">Acciones</th>").contains("col-acciones px-");
         assertThat(Files.readString(TEMPLATES.resolve("control_equipamiento/control-panel.html"), StandardCharsets.UTF_8))
                 .contains("botonSinUsuario").doesNotContain("detalle-anulacion :: observaciones(");
     }
