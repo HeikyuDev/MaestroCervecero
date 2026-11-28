@@ -58,8 +58,7 @@ public interface IIngresoInsumoRepository extends JpaRepository<IngresoInsumoEnt
     boolean existsByDetalleCompra_OrdenCompra_IdAndEstado(Long idOrdenCompra, EstadoTransaccion estado);
 
     /**
-     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote del
-     * proveedor, estado, tipo de ingreso y/o fecha de ingreso. Un parámetro nulo no restringe por
+     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote de insumo, estado, tipo de ingreso y/o fecha de ingreso. Un parámetro nulo no restringe por
      * ese criterio.
      * <p>
      * {@code idInsumo} e {@code identificacionLoteProveedor} viven en {@code LoteInsumoEntity}, no
@@ -70,7 +69,7 @@ public interface IIngresoInsumoRepository extends JpaRepository<IngresoInsumoEnt
      * </p>
      *
      * @param idInsumo El ID del insumo a filtrar, o {@code null} para no filtrar por él.
-     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote del proveedor, o {@code null} para no filtrar por ella.
+     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote de insumo, o {@code null} para no filtrar por ella.
      * @param estado El estado transaccional a filtrar, o {@code null} para no filtrar por él.
      * @param tipoIngreso El tipo de ingreso exacto a filtrar (COMPRA/DIRECTO), o {@code null} para no filtrar por él.
      * @param fechaIngreso La fecha de ingreso exacta a filtrar, o {@code null} para no filtrar por ella.

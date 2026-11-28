@@ -107,7 +107,7 @@ class DashboardEncargadoDepositoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-DED-04: los lotes vencidos se piden con la fecha de hoy y el tope de 5 filas, con el insumo, la unidad, el lote del proveedor, el vencimiento y la cantidad actual")
+    @DisplayName("CP-DED-04: los lotes vencidos se piden con la fecha de hoy y el tope de 5 filas, con el insumo, la unidad, el lote de insumo, el vencimiento y la cantidad actual")
     void obtener_debeInformarLosLotesVencidos() {
         // === PREPARACION DE DATOS ===
         prepararSistemaVacio();

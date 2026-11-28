@@ -56,7 +56,7 @@ La pantalla se lee de arriba abajo en cuatro filas. Cada bloque ocupa una fila e
 - **Fila 3:** "Insumos sin stock disponible" a todo el ancho.
 - **Fila 4:** "Lotes de insumo vencidos" a todo el ancho.
 - **Órdenes pendientes.** Columnas: Orden ("Orden de compra #7"), Proveedor, Entrega estimada y Acciones. En Acciones, "Registrar ingreso" (botón de registro, ícono `bi-box-arrow-in-down`) lleva al formulario de ingreso por compra con la orden elegida, y el ojo "Ver" abre el detalle de la orden.
-- **Lotes vencidos.** Columnas: Insumo, Lote del proveedor, Vencimiento, Cantidad actual (con la unidad del insumo, alineada a la derecha) y Acciones. En Acciones, "Registrar ajuste" (botón de registro, ícono `bi-sliders2`) lleva al formulario de ajuste con el lote elegido, y "Abrir" lleva al detalle del lote.
+- **Lotes vencidos.** Columnas: Insumo, Lote de insumo, Vencimiento, Cantidad actual (con la unidad del insumo, alineada a la derecha) y Acciones. En Acciones, "Registrar ajuste" (botón de registro, ícono `bi-sliders2`) lleva al formulario de ajuste con el lote elegido, y "Abrir" lleva al detalle del lote.
 - **Insumos sin stock.** Columnas: Insumo, Tipo y Acciones, con "Abrir" hacia el detalle del insumo.
 - **Columna Acciones.** El encabezado "Acciones" y el contenedor de los botones van centrados (`text-center` y `justify-center`), con el mismo relleno `px-2 py-3`.
 - **Bloques:** cada bloque es una tarjeta con su título, el contador del total real y su enlace "Ver todos" (o "Ver todas") en el encabezado, y hasta 5 filas en la tabla compacta de las listas.

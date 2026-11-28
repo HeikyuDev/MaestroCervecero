@@ -171,7 +171,7 @@ unicidad y el índice de la base trabajan sobre el mismo valor.
 | Dato | Normalización | Se guarda |
 |---|---|---|
 | Nombres propios, razón social, nombres de insumos y de recetas y demás textos libres (`nombrePropio`) | Recorte de los extremos, colapso de cualquier espacio en blanco (incluidos los no separables) en uno solo, eliminación de caracteres invisibles de ancho cero y forma Unicode NFC | Con las mayúsculas y las tildes escritas |
-| Códigos e identificadores (`codigo`): identificación de lote del proveedor y texto buscado del identificador interno | Igual que `nombrePropio` y pasaje a mayúsculas con `Locale.ROOT` | En mayúsculas; la puntuación cuenta |
+| Códigos e identificadores (`codigo`): identificación del lote de insumo y texto buscado del identificador interno | Igual que `nombrePropio` y pasaje a mayúsculas con `Locale.ROOT` | En mayúsculas; la puntuación cuenta |
 | Número de serie del barril (`nombrePropio`) | Igual que los textos libres | Con las mayúsculas escritas |
 | CUIT (`cuit`) | Eliminación de espacios, guiones, puntos y barras | Solo los 11 dígitos, sin guiones |
 | Correo (`correo`) | Eliminación de caracteres invisibles de ancho cero, recorte, colapso de espacios y minúsculas con `Locale.ROOT` | En minúsculas |
@@ -349,7 +349,7 @@ Si las tablas ya tuvieran filas repetidas, la creación de un índice falla y de
 La operación de «buscar o crear» se serializa con un bloqueo `PESSIMISTIC_WRITE` sobre la fila
 que la ordena, antes de validar:
 
-- Ingreso de insumo: bloquea la fila del insumo y luego busca el lote por `(insumo, identificación de lote de proveedor)`.
+- Ingreso de insumo: bloquea la fila del insumo y luego busca el lote por `(insumo, identificación del lote de insumo)`.
   La identificación se normaliza como código (mayúsculas, sin espacios de más; la puntuación cuenta). La restricción
   `uk_lote_insumo_insumo_id_identificacion_lote_proveedor` es la garantía final.
 

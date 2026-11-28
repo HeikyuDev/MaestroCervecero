@@ -70,7 +70,7 @@ import static com.github.heikyudev.maestrocervecero.presentation.controller.Meto
  * La pantalla principal lista los ingresos en dos pestañas, "Por compra" y "Directos", con el último ingreso arriba. Un
  * ingreso por compra recibe un ítem de una orden de compra pendiente: se elige la orden con su buscador (solo
  * pendientes) y luego el ítem de esa orden que todavía tiene cantidad pendiente. Un ingreso directo no tiene orden: se
- * elige el insumo. En los dos casos el lote se identifica con el código del proveedor y su vencimiento. El lote no se crea
+ * elige el insumo. En los dos casos el lote se identifica con la identificación del lote de insumo y su vencimiento. El lote no se crea
  * aparte: lo crea el primer ingreso que lo usa.
  * </p>
  * <p>
@@ -154,7 +154,7 @@ public class IngresoInsumoController {
 
     /**
      * Lista los ingresos de la pestaña pedida ("compra", la predeterminada, o "directo") de a {@code TAMANIO_PAGINA} y
-     * con el último ingreso arriba. Los criterios (insumo, identificación del lote del proveedor, estado y fecha de
+     * con el último ingreso arriba. Los criterios (insumo, identificación del lote de insumo, estado y fecha de
      * ingreso) son opcionales: sin estado, o con un valor inválido (se avisa), se muestran todos. Un insumo que ya no
      * existe no restringe el listado.
      */

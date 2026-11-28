@@ -372,7 +372,7 @@ public class AjusteInsumoController {
         model.addAttribute("urlInsumos", urlInsumos);
     }
 
-    /** Texto con el que el filtro muestra el lote elegido: el insumo y la identificación del lote del proveedor. */
+    /** Texto con el que el filtro muestra el lote elegido: el insumo y la identificación del lote de insumo. */
     private static String textoDeLoteConInsumo(LoteInsumoResponseDTO lote) {
         return lote.getInsumo().getNombre() + " - " + lote.getIdentificacionLoteProveedor();
     }

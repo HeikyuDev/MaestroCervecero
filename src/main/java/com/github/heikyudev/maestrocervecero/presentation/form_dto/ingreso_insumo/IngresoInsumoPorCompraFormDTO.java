@@ -36,10 +36,10 @@ import java.time.LocalDate;
 public class IngresoInsumoPorCompraFormDTO {
 
     /**
-     * Identificación del lote asignada por el proveedor. Se usa para determinar si corresponde
+     * Identificación del lote de insumo. Se usa para determinar si corresponde
      * sumar la cantidad recibida a un lote de insumo existente o crear uno nuevo.
      */
-    @NotBlank(message = "La identificación del lote del proveedor es obligatoria")
+    @NotBlank(message = "El lote de insumo es obligatorio")
     private String identificacionLoteProveedor;
 
     /**

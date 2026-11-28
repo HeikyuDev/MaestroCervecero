@@ -1135,7 +1135,7 @@ class ConsumoInsumoControllerTest {
     // ==================== GET .../consumos/{reservado|directo}/buscador/lotes-insumo ====================
 
     @Test
-    @DisplayName("CP-LCO-58: el buscador del consumo directo devuelve un fragmento con los criterio Identificación del lote (sin criterio de insumo, que ya está elegido), las columnas y un botón Elegir por fila con el id, el texto, la cantidad disponible y la unidad")
+    @DisplayName("CP-LCO-58: el buscador del consumo directo devuelve un fragmento con los criterio Lote de insumo (sin criterio de insumo, que ya está elegido), las columnas y un botón Elegir por fila con el id, el texto, la cantidad disponible y la unidad")
     void buscador_debeDevolverElFragmento() throws Exception {
         // Arrange
         stubLotesInsumo(new PageImpl<>(List.of(
@@ -1147,7 +1147,7 @@ class ConsumoInsumoControllerTest {
 
         // Assert
         assertThat(html).doesNotContain("<html").doesNotContain("<select");
-        assertThat(texto(html)).contains("Buscar lote de insumo", "Identificación del lote", "Lote", "Vence", "Disponible");
+        assertThat(texto(html)).contains("Buscar lote de insumo", "Lote de insumo", "Lote", "Vence", "Disponible");
         Matcher formulario = Pattern.compile("<form[^>]*>").matcher(html);
         assertThat(formulario.find()).isTrue();
         assertThat(formulario.group()).contains("data-modal-buscar").contains("action=\"" + URL_BUSCADOR_DIRECTO + "\"").contains("method=\"get\"");

@@ -67,7 +67,7 @@ sequenceDiagram
 
 - **Interfaz web e IngresoInsumoController:** representan `ingreso_insumo/ingreso-directo-form.html`, la petición HTTP y el listado `ingreso_insumo/ingreso-lista.html`. El éxito utiliza Post-Redirect-Get hacia la pestaña Directos. Los errores vuelven a renderizar el formulario en la misma petición, conservando lo ingresado.
 - **IngresoInsumoServicioImpl e IInsumoRepository:** coordinan el registro transaccional, resuelven el insumo activo y bloquean su fila antes de buscar o crear el lote. El estado se vuelve a validar sobre el insumo bloqueado para evitar una baja concurrente.
-- **ILoteInsumoRepository:** localiza el lote por insumo e identificación del proveedor, sin distinguir mayúsculas. Si existe, debe tener el mismo vencimiento. Si falta, se construye un lote nuevo. El bloqueo del insumo serializa los ingresos simultáneos que podrían intentar crear el mismo lote.
+- **ILoteInsumoRepository:** localiza el lote por insumo e identificación del lote de insumo, sin distinguir mayúsculas. Si existe, debe tener el mismo vencimiento. Si falta, se construye un lote nuevo. El bloqueo del insumo serializa los ingresos simultáneos que podrían intentar crear el mismo lote.
 - **LoteInsumoEntity:** tiene línea de vida porque su método real `sumarIngreso` incorpora la cantidad recibida y recalcula el precio promedio ponderado (PPP), combinando el valor y la cantidad anteriores con el nuevo aporte.
 - **GuardadoUnico e IIngresoInsumoRepository:** el helper persiste el stock y hace `flush` para traducir un eventual conflicto de unicidad dentro del servicio. El repositorio de ingresos conserva el movimiento `REGISTRADO` de tipo `DIRECTO`, con cantidad y costo unitario originales para trazabilidad.
 

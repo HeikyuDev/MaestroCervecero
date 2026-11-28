@@ -225,7 +225,7 @@ class StockInsumoControllerTest {
 
         assertThat(html).contains("Stock de <span>Malta Pilsen</span>").contains("Volver a stock de insumos")
                 .contains("data-cantidades").contains("6 kg").contains("4 kg").contains("7 kg").contains("17 kg")
-                .contains("Lote del proveedor").contains("Vence").contains("Disponible").contains("Reservada").contains("Vencida").contains("Total")
+                .contains("Lote de insumo").contains("Vence").contains("Disponible").contains("Reservada").contains("Vencida").contains("Total")
                 .contains("L-125").contains("01/12/2026").contains("data-boton-abrir").contains("/stock-insumos/lotes/10").contains("Abrir lote L-125")
                 .doesNotContain("Vencido");
     }

@@ -120,7 +120,7 @@ public interface IReservaInsumoRepository extends JpaRepository<ReservaInsumoEnt
      *
      * @param idEtapaLote El ID de la etapa de lote.
      * @param idInsumo El ID del insumo del que se ofrecen los lotes reservados, o {@code null} para no restringir.
-     * @param identificacion Texto a buscar dentro de la identificación del lote del proveedor (ya normalizado), o {@code null}.
+     * @param identificacion Texto a buscar dentro de la identificación del lote de insumo (ya normalizado), o {@code null}.
      * @param hoy La fecha contra la que se decide si un lote está vencido.
      * @param pageable Paginación; el orden lo define la consulta.
      * @return Una página de reservas con su lote de insumo y su insumo cargados.

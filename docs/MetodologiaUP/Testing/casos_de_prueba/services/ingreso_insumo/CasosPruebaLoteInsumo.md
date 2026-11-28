@@ -35,5 +35,5 @@ Sirve para volver a mostrar el lote de insumo elegido cuando el registro del con
 
 |**ID**|**Nombre del Caso**|**Datos de Entrada (Escenario)**|**Condición Evaluada**|**Resultado Esperado**|
 |---|---|---|---|---|
-|**CP-BLI-01**|Lote de insumo encontrado|`id: 10L` existente, vencido hace 3 días, con `cantidadActual: 10` y `cantidadReservada: 4`|`findById(10L)` $\rightarrow$ **Presente**|Retorna el `LoteInsumoResponseDTO` con la identificación del proveedor, `cantidadDisponible = 6.0` y la fecha de vencimiento del lote.|
+|**CP-BLI-01**|Lote de insumo encontrado|`id: 10L` existente, vencido hace 3 días, con `cantidadActual: 10` y `cantidadReservada: 4`|`findById(10L)` $\rightarrow$ **Presente**|Retorna el `LoteInsumoResponseDTO` con la identificación del lote de insumo, `cantidadDisponible = 6.0` y la fecha de vencimiento del lote.|
 |**CP-BLI-02**|Lote de insumo inexistente|`id: 99L`|`findById(99L)` $\rightarrow$ **Optional.empty()**|Lanza `RecursoNoEncontradoException` ("No se encontró el lote de insumo con ID: 99").|

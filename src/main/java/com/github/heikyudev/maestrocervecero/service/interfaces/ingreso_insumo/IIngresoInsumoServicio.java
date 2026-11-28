@@ -23,8 +23,7 @@ import java.time.LocalDate;
 public interface IIngresoInsumoServicio {
 
     /**
-     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote del
-     * proveedor, estado, tipo de ingreso y/o fecha de ingreso.
+     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote de insumo, estado, tipo de ingreso y/o fecha de ingreso.
      * <p>
      * A diferencia del resto de los módulos, {@code estado} no asume {@code REGISTRADO} por
      * defecto: un ingreso anulado sigue siendo un registro histórico consultable, no una baja
@@ -32,7 +31,7 @@ public interface IIngresoInsumoServicio {
      * </p>
      *
      * @param idInsumo El ID del insumo a filtrar, o {@code null} para no filtrar por él.
-     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote del proveedor, o {@code null} para no filtrar por ella.
+     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote de insumo, o {@code null} para no filtrar por ella.
      * @param estado El estado transaccional a filtrar, o {@code null} para no filtrar por él.
      * @param tipoIngreso El tipo de ingreso exacto a filtrar (COMPRA/DIRECTO), o {@code null} para no filtrar por él.
      * @param fechaIngreso La fecha de ingreso exacta a filtrar, o {@code null} para no filtrar por ella.

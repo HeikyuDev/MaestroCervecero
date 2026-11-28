@@ -38,7 +38,7 @@ public interface ILoteInsumoServicio {
      *
      * @param idsInsumo Los IDs de los insumos de la etapa; si es nulo o vacío no hay lotes que ofrecer.
      * @param nombreInsumo Texto a buscar dentro del nombre del insumo, o {@code null} para no filtrar por él.
-     * @param identificacion Texto a buscar dentro de la identificación del lote del proveedor, o {@code null} para no filtrar por ella.
+     * @param identificacion Texto a buscar dentro de la identificación del lote de insumo, o {@code null} para no filtrar por ella.
      * @param pageable La configuración de paginación (solo se usa el tamaño y el número de página).
      * @return Una página de lotes de insumo.
      */

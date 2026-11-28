@@ -153,7 +153,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-FII-05: filtrarIngresoInsumo normaliza la identificación del lote del proveedor buscada (recorta y colapsa espacios, conserva las mayúsculas) antes de consultar")
+    @DisplayName("CP-FII-05: filtrarIngresoInsumo normaliza la identificación del lote de insumo buscada (recorta y colapsa espacios, conserva las mayúsculas) antes de consultar")
     void filtrar_debeNormalizarLaIdentificacionDelLoteBuscada() {
         // === PREPARACION DE DATOS ===
         Pageable pageable = PageRequest.of(0, 10);
@@ -358,7 +358,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-RC-11: registrarIngresoInsumoPorCompra lanza ReglaNegocioException cuando ya existe un lote con la misma identificación de lote de proveedor pero fecha de vencimiento distinta")
+    @DisplayName("CP-RC-11: registrarIngresoInsumoPorCompra lanza ReglaNegocioException cuando ya existe un lote con la misma identificación del lote de insumo pero fecha de vencimiento distinta")
     void registrarPorCompra_debeRechazarConflictoDeLote() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         DetalleCompraEntity detalleCompra = detalleCompraEntity(DETALLE_COMPRA_ID, 100, BigDecimal.TEN, EstadoSolicitud.PENDIENTE, insumo);
@@ -375,7 +375,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("Ya existe un lote del insumo con la identificación de lote de proveedor 'L-2025-001' pero con una fecha de vencimiento distinta");
+                .hasMessage("Ya existe el lote de insumo 'L-2025-001' pero con una fecha de vencimiento distinta");
 
         verify(loteInsumoRepository, never()).save(any());
         verify(ingresoInsumoRepository, never()).save(any());
@@ -528,7 +528,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-RC-16: registrarIngresoInsumoPorCompra normaliza la identificación del lote de proveedor (espacios colapsados, conserva las mayúsculas) para buscar y crear el lote")
+    @DisplayName("CP-RC-16: registrarIngresoInsumoPorCompra normaliza la identificación del lote de insumo (espacios colapsados, conserva las mayúsculas) para buscar y crear el lote")
     void registrarPorCompra_debeNormalizarLaIdentificacionDelLote() {
         // === PREPARACION DE DATOS ===
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
@@ -599,7 +599,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("Ya existe un lote del insumo con la identificación de lote de proveedor 'l-2025-001' pero con una fecha de vencimiento distinta");
+                .hasMessage("Ya existe el lote de insumo 'l-2025-001' pero con una fecha de vencimiento distinta");
 
         assertThat(loteExistente.getFechaVencimiento()).isEqualTo(vencimientoDelLote);
         assertThat(loteExistente.getCantidadActual()).isEqualTo(10.0);
@@ -623,7 +623,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("El lote del insumo con la identificación de lote de proveedor 'L-2025-001' fue registrado por otra persona al mismo tiempo, intente nuevamente");
+                .hasMessage("El lote de insumo 'L-2025-001' fue registrado por otra persona al mismo tiempo, intente nuevamente");
 
         verify(ingresoInsumoRepository, never()).save(any());
     }
@@ -648,7 +648,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-RC-21: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor es nula")
+    @DisplayName("CP-RC-21: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo es nula")
     void registrarPorCompra_debeRechazarIdentificacionNula() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         DetalleCompraEntity detalleCompra = detalleCompraEntity(DETALLE_COMPRA_ID, 100, BigDecimal.TEN, EstadoSolicitud.PENDIENTE, insumo);
@@ -659,14 +659,14 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor es obligatoria");
+                .hasMessage("El lote de insumo es obligatorio");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());
     }
 
     @Test
-    @DisplayName("CP-RC-22: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor está en blanco")
+    @DisplayName("CP-RC-22: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo está en blanco")
     void registrarPorCompra_debeRechazarIdentificacionEnBlanco() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         DetalleCompraEntity detalleCompra = detalleCompraEntity(DETALLE_COMPRA_ID, 100, BigDecimal.TEN, EstadoSolicitud.PENDIENTE, insumo);
@@ -677,14 +677,14 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor es obligatoria");
+                .hasMessage("El lote de insumo es obligatorio");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());
     }
 
     @Test
-    @DisplayName("CP-RC-23: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor tiene 256 caracteres")
+    @DisplayName("CP-RC-23: registrarIngresoInsumoPorCompra lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo tiene 256 caracteres")
     void registrarPorCompra_debeRechazarIdentificacionDe256Caracteres() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         DetalleCompraEntity detalleCompra = detalleCompraEntity(DETALLE_COMPRA_ID, 100, BigDecimal.TEN, EstadoSolicitud.PENDIENTE, insumo);
@@ -695,7 +695,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoPorCompra(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor no puede superar 255 caracteres");
+                .hasMessage("El lote de insumo no puede superar 255 caracteres");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());
@@ -1401,7 +1401,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-RD-10: registrarIngresoInsumoDirecto lanza ReglaNegocioException cuando ya existe un lote con la misma identificación de lote de proveedor pero fecha de vencimiento distinta")
+    @DisplayName("CP-RD-10: registrarIngresoInsumoDirecto lanza ReglaNegocioException cuando ya existe un lote con la misma identificación del lote de insumo pero fecha de vencimiento distinta")
     void registrarDirecto_debeRechazarConflictoDeLote() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         IngresoInsumoDirectoFormDTO formDTO = directoValidoBuilder(INSUMO_ID)
@@ -1415,7 +1415,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("Ya existe un lote del insumo con la identificación de lote de proveedor 'L-2025-001' pero con una fecha de vencimiento distinta");
+                .hasMessage("Ya existe el lote de insumo 'L-2025-001' pero con una fecha de vencimiento distinta");
 
         verify(loteInsumoRepository, never()).save(any());
         verify(ingresoInsumoRepository, never()).save(any());
@@ -1495,7 +1495,7 @@ class IngresoInsumoServicioImplTest {
     }
 
     @Test
-    @DisplayName("CP-RD-13: registrarIngresoInsumoDirecto normaliza la identificación del lote de proveedor (espacios colapsados, conserva las mayúsculas) para buscar y crear el lote")
+    @DisplayName("CP-RD-13: registrarIngresoInsumoDirecto normaliza la identificación del lote de insumo (espacios colapsados, conserva las mayúsculas) para buscar y crear el lote")
     void registrarDirecto_debeNormalizarLaIdentificacionDelLote() {
         // === PREPARACION DE DATOS ===
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
@@ -1587,7 +1587,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("Ya existe un lote del insumo con la identificación de lote de proveedor 'l-2025-001' pero con una fecha de vencimiento distinta");
+                .hasMessage("Ya existe el lote de insumo 'l-2025-001' pero con una fecha de vencimiento distinta");
 
         assertThat(loteExistente.getFechaVencimiento()).isEqualTo(vencimientoDelLote);
         assertThat(loteExistente.getCantidadActual()).isEqualTo(10.0);
@@ -1608,13 +1608,13 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("El lote del insumo con la identificación de lote de proveedor 'L-2025-001' fue registrado por otra persona al mismo tiempo, intente nuevamente");
+                .hasMessage("El lote de insumo 'L-2025-001' fue registrado por otra persona al mismo tiempo, intente nuevamente");
 
         verify(ingresoInsumoRepository, never()).save(any());
     }
 
     @Test
-    @DisplayName("CP-RD-17: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor es nula")
+    @DisplayName("CP-RD-17: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo es nula")
     void registrarDirecto_debeRechazarIdentificacionNula() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         IngresoInsumoDirectoFormDTO formDTO = directoValidoBuilder(INSUMO_ID).identificacionLoteProveedor(null).build();
@@ -1622,14 +1622,14 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor es obligatoria");
+                .hasMessage("El lote de insumo es obligatorio");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());
     }
 
     @Test
-    @DisplayName("CP-RD-18: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor está en blanco")
+    @DisplayName("CP-RD-18: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo está en blanco")
     void registrarDirecto_debeRechazarIdentificacionEnBlanco() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         IngresoInsumoDirectoFormDTO formDTO = directoValidoBuilder(INSUMO_ID).identificacionLoteProveedor("   ").build();
@@ -1637,14 +1637,14 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor es obligatoria");
+                .hasMessage("El lote de insumo es obligatorio");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());
     }
 
     @Test
-    @DisplayName("CP-RD-19: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote del proveedor tiene 256 caracteres")
+    @DisplayName("CP-RD-19: registrarIngresoInsumoDirecto lanza ReglaNegocioException y no bloquea el insumo cuando la identificación del lote de insumo tiene 256 caracteres")
     void registrarDirecto_debeRechazarIdentificacionDe256Caracteres() {
         InsumoEntity insumo = insumoEntity(INSUMO_ID);
         IngresoInsumoDirectoFormDTO formDTO = directoValidoBuilder(INSUMO_ID).identificacionLoteProveedor("A".repeat(256)).build();
@@ -1652,7 +1652,7 @@ class IngresoInsumoServicioImplTest {
 
         assertThatThrownBy(() -> ingresoInsumoServicio.registrarIngresoInsumoDirecto(formDTO))
                 .isInstanceOf(ReglaNegocioException.class)
-                .hasMessage("La identificación del lote del proveedor no puede superar 255 caracteres");
+                .hasMessage("El lote de insumo no puede superar 255 caracteres");
 
         verify(insumoRepository, never()).buscarPorIdParaIngresar(any());
         verify(ingresoInsumoRepository, never()).save(any());

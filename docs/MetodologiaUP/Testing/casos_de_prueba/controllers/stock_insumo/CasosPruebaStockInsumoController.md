@@ -13,7 +13,7 @@
 | **CP-CSI-07** | Roles sin permiso | El encargado de distribución y el administrador no abren ninguna de las tres pantallas: redirigen con la alerta "No tiene permisos para realizar esta acción" y no se invoca el service. |
 | **CP-CSI-08** | Roles con permiso | El gerente de producción, el gerente de compras, el operario de producción y el encargado de depósito abren las tres pantallas. |
 | **CP-CSI-09** | Anotación de permiso | Cada método público del Controller lleva `@PreAuthorize("hasAuthority('STOCK_INSUMO_CONSULTAR')")`. |
-| **CP-CSI-10** | Detalle del insumo | Muestra el volver a la lista, el resumen con las cuatro cantidades y su unidad, y la tabla de lotes con Lote del proveedor, Vence, las cuatro cantidades y el botón Abrir hacia el lote, sin distintivo Vencido. |
+| **CP-CSI-10** | Detalle del insumo | Muestra el volver a la lista, el resumen con las cuatro cantidades y su unidad, y la tabla de lotes con Lote de insumo, Vence, las cuatro cantidades y el botón Abrir hacia el lote, sin distintivo Vencido. |
 | **CP-CSI-11** | Orden de los lotes | Se muestran en el orden que entrega el service (FEFO), también el vencido. |
 | **CP-CSI-12** | Página del detalle del insumo | Se pide con tamaño 20 y una página negativa se acota a la primera. |
 | **CP-CSI-13** | Insumo inexistente o ID inválido | Un insumo inexistente o dado de baja redirige con alerta de peligro; un ID que no es número redirige con alerta. |

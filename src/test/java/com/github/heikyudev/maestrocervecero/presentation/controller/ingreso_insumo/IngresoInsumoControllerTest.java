@@ -234,7 +234,7 @@ class IngresoInsumoControllerTest {
         assertThat(campo(filtro, "fechaIngreso")).isEqualTo("2027-07-01");
         assertThat(campo(filtro, "tipo")).isEqualTo("directo");
         assertThat(elementoConAtributo(filtro, "option", "value=\"REGISTRADO\"")).contains("selected");
-        assertThat(texto(filtro)).contains("Insumo", "Identificación del lote del proveedor", "Estado", "Todos", "Registrado", "Anulado", "Fecha de ingreso", "Limpiar", "Buscar");
+        assertThat(texto(filtro)).contains("Insumo", "Lote de insumo", "Estado", "Todos", "Registrado", "Anulado", "Fecha de ingreso", "Limpiar", "Buscar");
         assertThat(filtro).contains("placeholder=\"Ej: L-125\"").contains("placeholder=\"Ej: 15/07/2027\"").contains("data-buscador-url=\"" + URL_FILTRO_INSUMOS + "\"");
         assertThat(enlaceDe(filtro, "Limpiar")).isEqualTo(URL + "?tipo=directo");
     }
@@ -432,8 +432,8 @@ class IngresoInsumoControllerTest {
         // Assert
         String formulario = bloque(html, "data-formulario-ingreso");
         assertThat(formulario).contains("action=\"" + URL + "/compra\"");
-        assertThat(texto(formulario)).contains("Orden de compra *", "Ítem de la orden *", "Identificación del lote del proveedor *", "Fecha de vencimiento *",
-                "Fecha de ingreso *", "Cantidad de unidades recibidas *", "Se guarda tal como figura en el envase. No se distingue entre mayúsculas y minúsculas al identificar el lote", "Elija primero la orden de compra",
+        assertThat(texto(formulario)).contains("Orden de compra *", "Ítem de la orden *", "Lote de insumo *", "Fecha de vencimiento *",
+                "Fecha de ingreso *", "Cantidad de unidades recibidas *", "Se guarda tal como se ingresa. No se distingue entre mayúsculas y minúsculas al identificar el lote", "Elija primero la orden de compra",
                 "Solo se ofrecen órdenes pendientes", "Registrar ingreso");
         assertThat(texto(formulario)).doesNotContain("Ver lotes existentes", "Registrar y cargar otro ítem de esta orden", "Elija primero el insumo");
         assertThat(cuenta(formulario, "title=\"Obligatorio\"")).isEqualTo(6);
@@ -540,7 +540,7 @@ class IngresoInsumoControllerTest {
     @DisplayName("CP-IIC-26: el conflicto de vencimiento del lote existente se marca en el campo de la fecha de vencimiento")
     void registrarPorCompra_conflictoDeVencimientoMarcaElCampo() throws Exception {
         // Arrange
-        String mensaje = "Ya existe un lote del insumo con la identificación de lote de proveedor 'L-125' pero con una fecha de vencimiento distinta";
+        String mensaje = "Ya existe el lote de insumo 'L-125' pero con una fecha de vencimiento distinta";
         when(ingresoInsumoServicio.registrarIngresoInsumoPorCompra(any())).thenThrow(new ReglaNegocioException(mensaje, "fechaVencimiento"));
 
         // Act
@@ -595,7 +595,7 @@ class IngresoInsumoControllerTest {
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
 
         // Assert
-        assertThat(texto(html)).contains("La identificación del lote del proveedor es obligatoria", "La fecha de ingreso es obligatoria", "La cantidad de unidades recibidas es obligatoria",
+        assertThat(texto(html)).contains("El lote de insumo es obligatorio", "La fecha de ingreso es obligatoria", "La cantidad de unidades recibidas es obligatoria",
                 "La fecha de vencimiento es obligatoria", "El ítem de la orden de compra es obligatorio");
         verify(ingresoInsumoServicio, never()).registrarIngresoInsumoPorCompra(any());
     }
@@ -755,7 +755,7 @@ class IngresoInsumoControllerTest {
         // Assert
         String formulario = bloque(html, "data-formulario-ingreso");
         assertThat(formulario).contains("action=\"" + URL + "/directo\"");
-        assertThat(texto(formulario)).contains("Insumo *", "Identificación del lote del proveedor *", "Fecha de vencimiento *", "Fecha de ingreso *",
+        assertThat(texto(formulario)).contains("Insumo *", "Lote de insumo *", "Fecha de vencimiento *", "Fecha de ingreso *",
                 "Cantidad recibida *", "Precio unitario *", "Precio de cada unidad del insumo que ingresa", "Registrar ingreso");
         assertThat(texto(formulario)).doesNotContain("Ver lotes existentes");
         assertThat(cuenta(formulario, "title=\"Obligatorio\"")).isEqualTo(6);
@@ -833,7 +833,7 @@ class IngresoInsumoControllerTest {
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
 
         // Assert
-        assertThat(texto(html)).contains("El insumo es obligatorio", "La identificación del lote del proveedor es obligatoria", "La cantidad recibida es obligatoria",
+        assertThat(texto(html)).contains("El insumo es obligatorio", "El lote de insumo es obligatorio", "La cantidad recibida es obligatoria",
                 "El precio unitario es obligatorio", "La fecha de vencimiento es obligatoria", "La fecha de ingreso es obligatoria");
         verify(ingresoInsumoServicio, never()).registrarIngresoInsumoDirecto(any());
     }

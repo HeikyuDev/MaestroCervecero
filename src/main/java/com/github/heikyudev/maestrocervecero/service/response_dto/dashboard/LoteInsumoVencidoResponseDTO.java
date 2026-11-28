@@ -27,7 +27,7 @@ public class LoteInsumoVencidoResponseDTO {
     /** Unidad de medida del insumo, con la que se expresa la cantidad. */
     private UnidadDeMedida unidadDeMedida;
 
-    /** Identificación del lote asignada por el proveedor. */
+    /** Identificación del lote de insumo. */
     private String identificacionLoteProveedor;
 
     /** Fecha de vencimiento del lote, anterior a hoy. */

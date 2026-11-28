@@ -7,7 +7,7 @@
 <!--
     Pantalla de ingresos de insumo. Dos pestañas (enlaces, funcionan sin JavaScript): "Por compra" y "Directos", cada una
     con los ingresos de su tipo, el último arriba, y el botón que lleva a su formulario. Los criterios de búsqueda
-    (insumo, identificación del lote del proveedor, estado y fecha de ingreso) se aplican a la pestaña activa. Un ingreso
+    (insumo, identificación del lote de insumo, estado y fecha de ingreso) se aplican a la pestaña activa. Un ingreso
     registrado se puede anular con un motivo; el detalle de una anulación se ve en un diálogo. La tabla es compacta (entra en unos 700 px): cada
     celda lleva dos líneas. Ingreso: fecha y estado; Insumo y lote: insumo y lote con su vencimiento; Cantidad: en "Por compra" las
     unidades y debajo su equivalente en la unidad del insumo, en "Directos" la cantidad en la unidad del insumo; Precio: en
@@ -39,7 +39,7 @@
                         @{${urlFiltroInsumos}}, null, null, true, false, 'Seleccione insumo')}"></div>
             </div>
             <div>
-                <label for="identificacion" class="block text-xs font-medium text-slate-500 mb-1">Identificación del lote del proveedor</label>
+                <label for="identificacion" class="block text-xs font-medium text-slate-500 mb-1">Lote de insumo</label>
                 <input type="text" id="identificacion" name="identificacion" th:value="${filtroIdentificacion}" autocomplete="off" placeholder="Ej: L-125"
                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500">
             </div>

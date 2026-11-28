@@ -39,7 +39,7 @@ public class StockLoteInsumoDetalleResponseDTO {
     private UnidadDeMedida unidadDeMedida;
 
     /**
-     * Identificación del lote asignada por el proveedor.
+     * Identificación del lote de insumo.
      */
     private String identificacionLoteProveedor;
 

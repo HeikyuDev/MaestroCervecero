@@ -63,7 +63,7 @@ Un `idLoteInsumo` inexistente en `/ajustes-insumo/nuevo` o en la lista no restri
 La tabla lista los ajustes de a 20 por página, con el último registrado arriba (por ID descendente). Las filas anuladas se muestran atenuadas. Columnas:
 
 - **Ajuste.** Dos líneas: la fecha y hora de registro y, debajo, el badge del estado (`lote/formato :: estadoTransaccion`).
-- **Insumo y lote.** El nombre del insumo y, debajo, "Lote <identificación del proveedor> · vence <fecha>", con tooltip.
+- **Insumo y lote.** El nombre del insumo y, debajo, "Lote <identificación del lote de insumo> · vence <fecha>", con tooltip.
 - **Motivo y tipo.** El nombre del motivo y, debajo, el tipo (Ingreso o Egreso).
 - **Cantidad.** La cantidad con la unidad del insumo (`receta/formato :: medida`), con el signo "+" para un Ingreso y "-" para un Egreso.
 - **Observación.** El texto completo, con `break-words` para que un texto largo se parta en varias líneas dentro de la celda.

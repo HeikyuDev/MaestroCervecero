@@ -22,18 +22,17 @@ import java.util.Optional;
 public interface ILoteInsumoRepository extends JpaRepository<LoteInsumoEntity, Long> {
 
     /**
-     * Busca, bloqueándolo para escritura, el lote de insumo de un insumo con una identificación
-     * de lote de proveedor determinada.
+     * Busca, bloqueándolo para escritura, el lote de insumo de un insumo con una identificación del lote de insumo determinada.
      * <p>
      * Se usa para decidir, al registrar un ingreso, si corresponde unificar la cantidad recibida
      * en un lote ya existente o crear uno nuevo. El bloqueo evita que dos ingresos concurrentes
-     * del mismo insumo y la misma identificación de lote de proveedor (por ejemplo, dos operarios
+     * del mismo insumo y la misma identificación del lote de insumo (por ejemplo, dos operarios
      * cargando el mismo remito) decidan ambos que el lote no existe y creen cada uno el suyo,
      * duplicando lo que debería ser un único lote físico.
      * </p>
      *
      * @param idInsumo El ID del insumo.
-     * @param identificacionLoteProveedor Identificación del lote asignada por el proveedor, sin espacios de más. Se compara sin distinguir mayúsculas.
+     * @param identificacionLoteProveedor Identificación del lote de insumo, sin espacios de más. Se compara sin distinguir mayúsculas.
      * @return Un Optional que contiene el lote si existe, o vacío en caso contrario.
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -178,7 +177,7 @@ public interface ILoteInsumoRepository extends JpaRepository<LoteInsumoEntity, L
      *
      * @param idsInsumo Los IDs de los insumos (no vacío).
      * @param nombreInsumo Texto a buscar dentro del nombre del insumo (ya normalizado), o {@code null}.
-     * @param identificacion Texto a buscar dentro de la identificación del lote del proveedor (ya normalizado), o {@code null}.
+     * @param identificacion Texto a buscar dentro de la identificación del lote de insumo (ya normalizado), o {@code null}.
      * @param hoy La fecha contra la que se decide si un lote está vencido.
      * @param pageable Paginación; el orden lo define la consulta.
      * @return Una página de lotes de insumo con su insumo cargado.

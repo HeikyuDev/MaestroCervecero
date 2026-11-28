@@ -22,7 +22,7 @@ public class StockLoteInsumoResponseDTO {
     private Long id;
 
     /**
-     * Identificación del lote asignada por el proveedor.
+     * Identificación del lote de insumo.
      */
     private String identificacionLoteProveedor;
 

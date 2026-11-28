@@ -33,7 +33,7 @@ public class LoteInsumoResponseDTO {
     private Double cantidadReservada;
 
     /**
-     * Identificación del lote asignada por el proveedor.
+     * Identificación del lote de insumo.
      */
     private String identificacionLoteProveedor;
 

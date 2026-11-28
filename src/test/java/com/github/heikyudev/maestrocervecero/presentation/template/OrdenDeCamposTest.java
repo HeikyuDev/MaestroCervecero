@@ -179,7 +179,7 @@ class OrdenDeCamposTest {
     }
 
     @Test
-    @DisplayName("CP-ODC-08 - Los formularios de ingreso de insumo separan el lote del proveedor, la cantidad y la fecha de ingreso")
+    @DisplayName("CP-ODC-08 - Los formularios de ingreso de insumo separan el lote de insumo, la cantidad y la fecha de ingreso")
     void los_ingresos_separan_lote_cantidad_y_fecha() throws IOException {
         // Arrange
         List<String> compra = filas(leer("ingreso_insumo/ingreso-compra-form.html"));

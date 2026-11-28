@@ -56,7 +56,7 @@ import java.util.Map;
 public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
 
     /**
-     * Índice único de la base de datos que garantiza que un insumo no tenga dos lotes con la misma identificación de lote de proveedor.
+     * Índice único de la base de datos que garantiza que un insumo no tenga dos lotes con la misma identificación del lote de insumo.
      */
     private static final String INDICE_LOTE_INSUMO = "udx_lote_insumo_insumo_identificacion";
 
@@ -67,8 +67,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
     private final IInsumoRepository insumoRepository;
 
     /**
-     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote del
-     * proveedor, estado, tipo de ingreso y/o fecha de ingreso.
+     * Filtra los ingresos de insumo, opcionalmente por insumo, identificación del lote de insumo, estado, tipo de ingreso y/o fecha de ingreso.
      * <p>
      * A diferencia del resto de los módulos, incluye tanto los ingresos en estado
      * {@code REGISTRADO} como los {@code ANULADO} cuando {@code estado} es {@code null}: la
@@ -77,7 +76,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
      * </p>
      *
      * @param idInsumo El ID del insumo a filtrar, o {@code null} para no filtrar por él.
-     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote del proveedor, o {@code null} para no filtrar por ella.
+     * @param identificacionLoteProveedor Texto a buscar dentro de la identificación del lote de insumo, o {@code null} para no filtrar por ella.
      * @param estado El estado transaccional a filtrar, o {@code null} para no filtrar por él.
      * @param tipoIngreso El tipo de ingreso exacto a filtrar (COMPRA/DIRECTO), o {@code null} para no filtrar por él.
      * @param fechaIngreso La fecha de ingreso exacta a filtrar, o {@code null} para no filtrar por ella.
@@ -126,7 +125,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
      * @param ingresoInsumoPorCompraFormDTO Los datos del ingreso a registrar. La cantidad se informa en unidades del
      *                                      ítem (ej. 2 bolsas); el service la convierte a la unidad del insumo.
      * @return El ingreso de insumo registrado.
-     * @throws ReglaNegocioException Si faltan los datos del ingreso o el ítem de la orden, si la cantidad de unidades recibidas no fue informada o es menor o igual a cero, si la fecha de ingreso no fue informada o es posterior a la fecha actual, si la fecha de vencimiento no fue informada o es anterior a la fecha actual, si la orden de compra del ítem no está en estado {@code PENDIENTE}, si el insumo del ítem está dado de baja, si las unidades recibidas superan las unidades pendientes de entrega del ítem, o si ya existe un lote del insumo con la misma identificación de lote de proveedor pero una fecha de vencimiento distinta, o si otra persona registró el mismo lote al mismo tiempo.
+     * @throws ReglaNegocioException Si faltan los datos del ingreso o el ítem de la orden, si la cantidad de unidades recibidas no fue informada o es menor o igual a cero, si la fecha de ingreso no fue informada o es posterior a la fecha actual, si la fecha de vencimiento no fue informada o es anterior a la fecha actual, si la orden de compra del ítem no está en estado {@code PENDIENTE}, si el insumo del ítem está dado de baja, si las unidades recibidas superan las unidades pendientes de entrega del ítem, o si ya existe un lote del insumo con la misma identificación del lote de insumo pero una fecha de vencimiento distinta, o si otra persona registró el mismo lote al mismo tiempo.
      * @throws RecursoNoEncontradoException Si el ítem de detalle de compra referenciado o su orden de compra no existen.
      */
     @Override
@@ -218,7 +217,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
      *
      * @param ingresoInsumoDirectoFormDTO Los datos del ingreso a registrar.
      * @return El ingreso de insumo registrado.
-     * @throws ReglaNegocioException Si faltan los datos del ingreso o el insumo, si la cantidad recibida no fue informada, es menor o igual a cero, supera 1.000.000 o tiene más de 4 decimales, si el costo unitario no fue informado, es menor o igual a cero, supera 1.000.000.000 o tiene más de 4 decimales, si la fecha de ingreso no fue informada o es posterior a la fecha actual, si la fecha de vencimiento no fue informada o es anterior a la fecha actual, o si ya existe un lote del insumo con la misma identificación de lote de proveedor pero una fecha de vencimiento distinta, o si otra persona registró el mismo lote al mismo tiempo.
+     * @throws ReglaNegocioException Si faltan los datos del ingreso o el insumo, si la cantidad recibida no fue informada, es menor o igual a cero, supera 1.000.000 o tiene más de 4 decimales, si el costo unitario no fue informado, es menor o igual a cero, supera 1.000.000.000 o tiene más de 4 decimales, si la fecha de ingreso no fue informada o es posterior a la fecha actual, si la fecha de vencimiento no fue informada o es anterior a la fecha actual, o si ya existe un lote del insumo con la misma identificación del lote de insumo pero una fecha de vencimiento distinta, o si otra persona registró el mismo lote al mismo tiempo.
      * @throws RecursoNoEncontradoException Si el insumo referenciado no existe (o no está activo).
      */
     @Override
@@ -510,10 +509,10 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
 
     /**
      * Resuelve el lote de insumo al que debe imputarse un ingreso: si ya existe un lote del
-     * insumo con la misma identificación de lote de proveedor, lo reutiliza (validando que la
+     * insumo con la misma identificación del lote de insumo, lo reutiliza (validando que la
      * fecha de vencimiento coincida); si no existe, construye uno nuevo sin persistirlo todavía.
      * <p>
-     * La identificación se guarda tal como figura en el envase del proveedor (conserva las mayúsculas; se quitan
+     * La identificación se guarda tal como se ingresa (conserva las mayúsculas; se quitan
      * los espacios de más) y se compara sin distinguir mayúsculas, de modo que {@code lote 12} y {@code LOTE  12} son
      * el mismo lote. Antes de buscarlo se bloquea la fila del
      * insumo ({@code PESSIMISTIC_WRITE}): los ingresos simultáneos del mismo insumo se ejecutan uno a uno, y el
@@ -521,19 +520,19 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
      * </p>
      *
      * @param insumoEntity Insumo del lote.
-     * @param identificacionLoteProveedor Identificación del lote asignada por el proveedor.
+     * @param identificacionLoteProveedor Identificación del lote de insumo.
      * @param fechaVencimiento Fecha de vencimiento informada en el ingreso.
      * @return El lote de insumo a utilizar (existente o recién construido).
-     * @throws ReglaNegocioException Si el insumo está dado de baja, si la identificación de lote de proveedor falta, supera los 255 caracteres, o si ya existe un lote con esa identificación de lote de proveedor pero con una fecha de vencimiento distinta.
+     * @throws ReglaNegocioException Si el insumo está dado de baja, si la identificación del lote de insumo falta, supera los 255 caracteres, o si ya existe un lote con esa identificación del lote de insumo pero con una fecha de vencimiento distinta.
      * @throws RecursoNoEncontradoException Si el insumo ya no existe.
      */
     private LoteInsumoEntity resolverLoteInsumo(InsumoEntity insumoEntity, String identificacionLoteProveedor, LocalDate fechaVencimiento) {
         String identificacion = NormalizacionTexto.nombrePropio(identificacionLoteProveedor);
         if (identificacion == null || identificacion.isEmpty()) {
-            throw new ReglaNegocioException("La identificación del lote del proveedor es obligatoria", "identificacionLoteProveedor");
+            throw new ReglaNegocioException("El lote de insumo es obligatorio", "identificacionLoteProveedor");
         }
         ValidacionesNumericas.validarLongitudMaxima(identificacion, LimitesTecnicos.LONGITUD_MAXIMA_IDENTIFICACION_LOTE,
-                "La identificación del lote del proveedor", "identificacionLoteProveedor");
+                "El lote de insumo", "identificacionLoteProveedor");
 
         InsumoEntity insumoBloqueado = insumoRepository.buscarPorIdParaIngresar(insumoEntity.getId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("No se encontró el insumo con ID: " + insumoEntity.getId()));
@@ -545,7 +544,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
         return loteInsumoRepository.buscarPorInsumoIdYIdentificacionLoteProveedorParaIngresar(insumoBloqueado.getId(), identificacion)
                 .map(loteInsumoEntity -> {
                     if (!loteInsumoEntity.getFechaVencimiento().equals(fechaVencimiento)) {
-                        throw new ReglaNegocioException("Ya existe un lote del insumo con la identificación de lote de proveedor '"
+                        throw new ReglaNegocioException("Ya existe el lote de insumo '"
                                 + identificacion + "' pero con una fecha de vencimiento distinta", "fechaVencimiento");
                     }
                     return loteInsumoEntity;
@@ -558,7 +557,7 @@ public class IngresoInsumoServicioImpl implements IIngresoInsumoServicio {
     }
 
     private static ReglaNegocioException loteRegistradoEnSimultaneo(String identificacionLoteProveedor) {
-        return new ReglaNegocioException("El lote del insumo con la identificación de lote de proveedor '" + identificacionLoteProveedor
+        return new ReglaNegocioException("El lote de insumo '" + identificacionLoteProveedor
                 + "' fue registrado por otra persona al mismo tiempo, intente nuevamente", "identificacionLoteProveedor");
     }
 }

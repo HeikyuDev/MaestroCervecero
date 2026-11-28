@@ -66,7 +66,7 @@ class StockInsumoPlantillasTest {
         assertThat(lista).contains(">Nombre</th>").contains(">Tipo</th>").doesNotContain(">Unidad</th>").contains(">Disponible</span>").contains(">Reservada</span>")
                 .contains(">Vencida</span>").contains(">Total</span>").contains(">Acciones</th>")
                 .contains("placeholder=\"Ej: Pilsen\"").contains(">Limpiar</a>").contains("Buscar").contains("name=\"situacionStock\"").contains("name=\"tipo\"").contains("novalidate");
-        assertThat(insumo).contains(">Lote del proveedor</th>").contains(">Vence</th>").contains(">Disponible</span>").contains(">Reservada</span>")
+        assertThat(insumo).contains(">Lote de insumo</th>").contains(">Vence</th>").contains(">Disponible</span>").contains(">Reservada</span>")
                 .contains(">Vencida</span>").contains(">Total</span>").contains(">Acciones</th>");
         assertThat(lote).contains("Reducida por ajuste").contains(">Pendiente</span>").contains(">Lote de producción</th>").contains(">Etapa</th>").contains(">Tipo</th>")
                 .contains(">Fecha</th>").contains(">Estado</th>").contains(">Acciones</th>");

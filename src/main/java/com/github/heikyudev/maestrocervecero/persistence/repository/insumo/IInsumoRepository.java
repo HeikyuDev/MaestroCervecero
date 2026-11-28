@@ -43,7 +43,7 @@ public interface IInsumoRepository extends JpaRepository<InsumoEntity, Long> {
      * Busca un insumo por su ID y bloquea su fila hasta el fin de la transacción ({@code PESSIMISTIC_WRITE}).
      * <p>
      * Se usa al registrar un ingreso de insumo: serializa los ingresos del mismo insumo, de modo que dos ingresos
-     * simultáneos de la misma identificación de lote de proveedor no decidan ambos que el lote no existe y lo creen
+     * simultáneos de la misma identificación del lote de insumo no decidan ambos que el lote no existe y lo creen
      * a la vez.
      * </p>
      *

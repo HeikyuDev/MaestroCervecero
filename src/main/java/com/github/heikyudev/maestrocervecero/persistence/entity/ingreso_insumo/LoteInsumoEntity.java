@@ -34,7 +34,7 @@ public class LoteInsumoEntity {
     private Double cantidadReservada = 0.0;
 
     /**
-     * Identificación del lote tal como la imprime el proveedor (conserva las mayúsculas). Insumo e identificación
+     * Identificación del lote de insumo (conserva las mayúsculas). Insumo e identificación
      * son únicos sin distinguir mayúsculas: lo garantiza el índice {@code udx_lote_insumo_insumo_identificacion}.
      */
     @Column(name = "identificacion_lote_proveedor", nullable = false)
