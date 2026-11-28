@@ -8,6 +8,7 @@ import com.github.heikyudev.maestrocervecero.service.response_dto.insumo.Levadur
 import com.github.heikyudev.maestrocervecero.service.response_dto.insumo.LupuloResponseDTO;
 import com.github.heikyudev.maestrocervecero.service.response_dto.insumo.MaltaResponseDTO;
 import com.github.heikyudev.maestrocervecero.persistence.enums.EstadoSolicitud;
+import com.github.heikyudev.maestrocervecero.persistence.enums.EstadoTransaccion;
 import com.github.heikyudev.maestrocervecero.persistence.enums.TipoEtapa;
 import com.github.heikyudev.maestrocervecero.persistence.enums.UnidadDeMedida;
 import com.github.heikyudev.maestrocervecero.presentation.form_dto.lote.CancelacionLoteFormDTO;
@@ -617,7 +618,8 @@ public class LoteController {
             requeridos = consumoInsumoServicio.filtrarInsumosRequeridos(etapa.getId());
         }
         if (tipoEtapa.isPermiteRegistrarEnvasado()) {
-            model.addAttribute("envasados", envasadoLoteServicio.filtrarEnvasadosLote(etapa.getId(), null, null, todos).getContent());
+            // Solo los registrados: los anulados se consultan en la pantalla de gestión de envasados
+            model.addAttribute("envasados", envasadoLoteServicio.filtrarEnvasadosLote(etapa.getId(), null, EstadoTransaccion.REGISTRADO, todos).getContent());
         }
         // Las reservas de la etapa con su historial completo, también las consumidas y las liberadas, aunque la etapa o el
         // lote ya hayan terminado; las activas van primero y el resto conserva el orden del service (insumo y vencimiento)

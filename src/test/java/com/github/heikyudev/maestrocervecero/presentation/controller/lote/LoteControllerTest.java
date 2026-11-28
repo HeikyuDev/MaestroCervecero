@@ -1649,22 +1649,22 @@ class LoteControllerTest {
     }
 
     @Test
-    @DisplayName("CP-LCT-66: los envasados registrados de la etapa se ven en solo lectura, los anulados con el botón de detalle de la anulación en la columna Acciones, y sin envasados se informa")
+    @DisplayName("CP-LCT-66: la etapa muestra en solo lectura únicamente los envasados registrados, sin columnas Estado ni Acciones, y sin envasados se informa")
     void detalle_envasadosRegistradosDeLaEtapa() throws Exception {
         // Arrange
         stubDetalle(detalle(EstadoLote.EN_EJECUCION, TipoEtapa.ENVASADO, etapasEnCurso(TipoEtapa.ENVASADO)).build());
-        when(envasadoLoteServicio.filtrarEnvasadosLote(eq(1006L), any(), any(), any())).thenReturn(new PageImpl<>(List.of(
-                envasado("B-001", 100.0, EstadoTransaccion.REGISTRADO, null), envasado("B-002", 20.0, EstadoTransaccion.ANULADO, "Barril equivocado"))));
+        when(envasadoLoteServicio.filtrarEnvasadosLote(eq(1006L), isNull(), eq(EstadoTransaccion.REGISTRADO), any())).thenReturn(new PageImpl<>(List.of(
+                envasado("B-001", 100.0, EstadoTransaccion.REGISTRADO, null))));
 
         // Act
         String registros = bloque(detalleHtml(Rol.OPERARIO_DE_PRODUCCION, "envasado"), "data-registros-etapa");
 
         // Assert
-        assertThat(celdas(registros, "B-001")).containsExactly("B-001", "100", "01/07/2027 09:50", "Registrado", "");
-        assertThat(celdas(registros, "B-002")).containsExactly("B-002", "20", "01/07/2027 09:50", "Anulado", "");
-        assertThat(registros).doesNotContain("<form").doesNotContain("Barril equivocado</").doesNotContain("data-motivo-url");
-        assertThat(cuenta(registros, "<button")).isEqualTo(1);
-        assertThat(registros).contains("data-detalle-anulacion").contains("data-detalle-motivo=\"Barril equivocado\"").contains("data-detalle-titulo=\"Detalle de la anulación\"");
+        verify(envasadoLoteServicio).filtrarEnvasadosLote(eq(1006L), isNull(), eq(EstadoTransaccion.REGISTRADO), any());
+        assertThat(celdas(registros, "B-001")).containsExactly("B-001", "100", "01/07/2027 09:50");
+        assertThat(texto(registros)).doesNotContain("Estado").doesNotContain("Acciones");
+        assertThat(registros).doesNotContain("<form").doesNotContain("data-detalle-anulacion").doesNotContain("data-motivo-url");
+        assertThat(cuenta(registros, "<button")).isEqualTo(0);
         when(envasadoLoteServicio.filtrarEnvasadosLote(eq(1006L), any(), any(), any())).thenReturn(Page.empty());
         assertThat(texto(bloque(detalleHtml(Rol.OPERARIO_DE_PRODUCCION, "envasado"), "data-registros-etapa"))).contains("No hay envasados registrados");
     }
