@@ -14,7 +14,7 @@ Cada flujo se recorre como lo hace un usuario: pedidos HTTP (`MockMvc`) a los en
 | Dependencias | Simuladas con Mockito; los Controllers con `@WebMvcTest` y los Services simulados | Reales; solo se reemplazan el envío de correo y la bitácora de auditoría asíncrona |
 | Base de datos | No usan | PostgreSQL `maestrocervecero_test` con el esquema de Flyway |
 | Qué detectan | Reglas de negocio y validaciones de cada clase | Consultas JPQL, índices y restricciones de la base, transacciones, bloqueos, seguridad y la colaboración entre módulos |
-| Documentación | `docs/MetodologiaUP/Testing/casos_de_prueba/services/` y `controllers/` | `docs/test/integracion/` |
+| Documentación | `docs/MetodologiaUP/Testing/casos_de_prueba/services/` y `controllers/` | `docs/MetodologiaUP/Testing/casos_de_prueba/integracion/` |
 
 ## Organización
 
@@ -53,9 +53,9 @@ Los tests no usan nunca `maestrocervecero_dev` ni la base de demostración.
 
 | Documento | Clase de test | Flujo |
 | --- | --- | --- |
-| [CasosPruebaIntegracionInfraestructura.md](integracion/CasosPruebaIntegracionInfraestructura.md) | `InfraestructuraIntegracionTest` | Esquema de Flyway, datos iniciales e índices únicos parciales |
-| [CasosPruebaIntegracionSeguridad.md](integracion/CasosPruebaIntegracionSeguridad.md) | `SeguridadIntegracionTest` | Inicio de sesión, acceso por rol y CSRF |
-| [CasosPruebaIntegracionComprasStock.md](integracion/CasosPruebaIntegracionComprasStock.md) | `ComprasStockIntegracionTest` | Proveedor, orden de compra, ingresos de insumo y ajustes de stock |
-| [CasosPruebaIntegracionProduccion.md](integracion/CasosPruebaIntegracionProduccion.md) | `ProduccionIntegracionTest` | Planificación, lote, reservas, consumos, etapas y envasado |
-| [CasosPruebaIntegracionBarriles.md](integracion/CasosPruebaIntegracionBarriles.md) | `BarrilesIntegracionTest` | Despacho, devolución y limpieza de barriles |
-| [CasosPruebaIntegracionEquipamiento.md](integracion/CasosPruebaIntegracionEquipamiento.md) | `EquipamientoIntegracionTest` | Limpieza, falla, mantenimiento y anulación de operaciones del equipamiento |
+| [CasosPruebaIntegracionInfraestructura.md](CasosPruebaIntegracionInfraestructura.md) | `InfraestructuraIntegracionTest` | Esquema de Flyway, datos iniciales e índices únicos parciales |
+| [CasosPruebaIntegracionSeguridad.md](CasosPruebaIntegracionSeguridad.md) | `SeguridadIntegracionTest` | Inicio de sesión, acceso por rol y CSRF |
+| [CasosPruebaIntegracionComprasStock.md](CasosPruebaIntegracionComprasStock.md) | `ComprasStockIntegracionTest` | Proveedor, orden de compra, ingresos de insumo y ajustes de stock |
+| [CasosPruebaIntegracionProduccion.md](CasosPruebaIntegracionProduccion.md) | `ProduccionIntegracionTest` | Planificación, lote, reservas, consumos, etapas y envasado |
+| [CasosPruebaIntegracionBarriles.md](CasosPruebaIntegracionBarriles.md) | `BarrilesIntegracionTest` | Despacho, devolución y limpieza de barriles |
+| [CasosPruebaIntegracionEquipamiento.md](CasosPruebaIntegracionEquipamiento.md) | `EquipamientoIntegracionTest` | Limpieza, falla, mantenimiento y anulación de operaciones del equipamiento |
