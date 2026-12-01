@@ -1,0 +1,13 @@
+## Casos de prueba de integración: Barriles
+
+**Tipo de prueba:** integración (`@SpringBootTest` con el perfil `test`, clase `BarrilesIntegracionTest`). Los pedidos HTTP van al Controller real de operaciones del barril (`OperacionBarrilController`, `/control-barriles/{idBarril}/...`) con usuarios autenticados por rol y CSRF; el estado final del barril y de sus operaciones se verifica en la base. Cada caso corre en una transacción que se revierte al terminar.
+
+**Escenario común (`@BeforeEach`):** el mismo escenario de producción que `CasosPruebaIntegracionProduccion.md` y un lote llevado con los Services hasta la etapa de Envasado, con 50 L envasados en cada uno de los dos barriles (los barriles quedan `EN_USO` y el lote `EN_EJECUCION`), y un cliente "Bar Integracion".
+
+**Roles:** el `ENCARGADO_DE_DISTRIBUCION` registra y anula despachos y devoluciones; el `OPERARIO_DE_PRODUCCION` registra la limpieza. Las operaciones del barril toman la fecha y hora del servidor.
+
+| **ID** | **Nombre del Caso** | **Datos de Entrada (Escenario)** | **Condición Evaluada** | **Resultado Esperado** |
+| --- | --- | --- | --- | --- |
+| **CP-INT-BAR-01** | Despacho, devolución y limpieza | Se finaliza el envasado del lote (el barril queda `CON_CERVEZA`). `POST /control-barriles/{id}/despachos` con el cliente, devolución estimada en 15 días y observaciones; `POST .../devoluciones`; `POST .../limpiezas` | Cada operación parte del estado operativo que exige | Cada pedido vuelve a su pestaña (`/control-barriles/{id}?pestana=...`) con alerta `success`. Después del despacho: barril `DESPACHADO` y un despacho `REGISTRADO` con el cliente y la fecha estimada. Después de la devolución: barril `EN_LIMPIEZA` con contenido 0 y la devolución con 50 L descartados. Después de la limpieza: barril `DISPONIBLE` y una limpieza `REGISTRADO`. El otro barril sigue `CON_CERVEZA`. |
+| **CP-INT-BAR-02** | Despacho con el lote sin finalizar | Lote en Envasado sin finalizar (barril `EN_USO`). `POST /control-barriles/{id}/despachos` | El despacho exige un barril `CON_CERVEZA`, estado al que pasa recién al finalizar el lote | Redirige al formulario `/control-barriles/{id}/despachos/nuevo` con el error "Solo se puede registrar un despacho sobre un barril en estado operativo Con cerveza". El barril sigue `EN_USO` con 50 L y no tiene despachos. |
+| **CP-INT-BAR-03** | Anulación del despacho | Envasado finalizado y barril despachado por el Controller. `POST /control-barriles/{id}/despachos/{idDespacho}/anular` con motivo "Se cargo el cliente equivocado" | El despacho es la última operación del barril | Vuelve a la pestaña de despachos con alerta `success`. El barril vuelve a `CON_CERVEZA` y el despacho queda `ANULADO` con su motivo. |
